@@ -1,0 +1,71 @@
+{
+  "name": "@travelerdev/baum",
+  "version": "0.1.0",
+  "description": "A service and dependency architecture SDK for Typescript applications",
+  "type": "module",
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "clean": "rm -rf dist",
+    "lint": "eslint --max-warnings=0 \"src/**/*.ts\"",
+    "lint:fix": "eslint \"src/**/*.ts\" --fix"
+  },
+  "main": "./dist/index.js",
+  "source": "./src/index.ts",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./config": {
+      "import": {
+        "types": "./dist/ConfigService/index.d.ts",
+        "default": "./dist/config.js"
+      },
+      "require": {
+        "types": "./dist/ConfigService/index.d.ts",
+        "default": "./dist/config.cjs"
+      }
+    }
+  },
+  "peerDependencies": {
+    "dotenv": "^17.2.2"
+  },
+  "peerDependenciesMeta": {
+    "dotenv": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@travelerdev/eslint-config-base": "^0.1.2",
+    "@travelerdev/jest-config": "^0.1.0",
+    "@travelerdev/tsup-config": "^0.1.0",
+    "@travelerdev/typescript-config": "^0.1.0",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^22.18.3",
+    "dotenv": "^17.2.2",
+    "jest": "^30.1.3",
+    "type-fest": "^5.0.0",
+    "typescript": "^5.9.2"
+  },
+  "jest": {
+    "preset": "@travelerdev/jest-config/node"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/travelerdev/baum.git"
+  },
+  "author": "Zack Sheppard",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/travelerdev/baum/issues"
+  },
+  "homepage": "https://github.com/travelerdev/baum#readme"
+}
